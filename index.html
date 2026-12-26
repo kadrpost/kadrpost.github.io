@@ -39,6 +39,9 @@
   nav{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
   .navlink{color:var(--bar-sub);text-decoration:none;font-size:15px;border:1px solid rgba(127,209,198,.4);border-radius:999px;padding:6px 16px;transition:background .2s,color .2s}
   .navlink:hover{background:rgba(127,209,198,.15);color:#fff}
+  .navlink-apk{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+  .navlink-apk:hover{background:var(--accent-dark);color:#fff}
+  .navlink-apk svg{flex:0 0 auto}
   main .wrap{padding:22px 16px 10px}
   section{margin-bottom:26px}
   h2{font-size:19px;margin:0 0 12px;padding-left:12px;border-left:4px solid var(--accent)}
@@ -156,6 +159,9 @@
     <nav aria-label="Разделы страницы">
       <a href="#top" class="navlink">Загрузка</a>
       <a href="#help" class="navlink">Как получить ключи</a>
+      <!-- ▼ КНОПКА «СКАЧАТЬ ПРИЛОЖЕНИЕ» (убрать: удалить эту строку) ▼ -->
+      <a href="КадрПост.apk" download class="navlink navlink-apk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Скачать приложение (APK)</a>
+      <!-- ▲ КОНЕЦ КНОПКИ «СКАЧАТЬ ПРИЛОЖЕНИЕ» ▲ -->
     </nav>
   </div>
 </header>
