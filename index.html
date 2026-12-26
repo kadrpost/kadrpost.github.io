@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>КадрПост — загрузка фото и bb-коды для форума</title>
-<meta name="description" content="КадрПост: загрузка фото на ImgBB, ImageBan и PIXSAFE, ресайз и готовые bb-коды для форума.">
+<meta name="description" content="КадрПост: загрузка фото на ImgBB, ImageBan, PIXSAFE и ImgUp, ресайз и готовые bb-коды для форума.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#12312c">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1d1a">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230b5a54%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2314b8a6%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M22%2024l3-6h14l3%206%22%20fill%3D%22none%22%20stroke%3D%22%23f3efe4%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2224%22%20width%3D%2238%22%20height%3D%2225%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23f3efe4%22%20stroke-width%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2236%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%237fd1c6%22%20stroke-width%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2230%22%20r%3D%222.4%22%20fill%3D%22%237fd1c6%22%2F%3E%3C%2Fsvg%3E">
@@ -144,7 +144,7 @@
     <div class="headrow">
       <div>
         <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#f3efe4" stroke-width="1.6"/><path d="M2 10h20" stroke="#f3efe4" stroke-width="1.6"/><circle cx="7" cy="7.6" r="1.4" fill="#7fd1c6"/><path d="M4 18l5-5 4 4 3-3 4 4" stroke="#7fd1c6" stroke-width="1.6" fill="none"/></svg>КадрПост</h1>
-        <p>ImgBB · ImageBan · PIXSAFE — ресайз, bb-коды для форума, копирование в один клик</p>
+        <p>ImgBB · ImageBan · PIXSAFE · ImgUp — ресайз, bb-коды для форума, копирование в один клик</p>
         <div class="chips">
           <span>Ресайз по длинной стороне</span>
           <span>[img]…[/img] для форума</span>
@@ -179,6 +179,7 @@
               <option value="ImgBB">ImgBB</option>
               <option value="ImageBan">ImageBan</option>
               <option value="PIXSAFE">PIXSAFE</option>
+              <option value="ImgUp">ImgUp-можно без ключа</option>
             </select>
           </div>
           <div>
@@ -197,6 +198,16 @@
               </span>
             </div>
           </div>
+          <div id="imgupTtlWrap" style="display:none">
+            <label for="imgupTtl">Срок хранения ImgUp</label>
+            <select id="imgupTtl" style="max-width:170px">
+              <option value="0">Навсегда</option>
+              <option value="600">10 минут</option>
+              <option value="86400">Сутки</option>
+              <option value="604800">Неделя</option>
+              <option value="2592000">Месяц</option>
+            </select>
+          </div>
         </div>
         <label for="keyImgbb">Ключ ImgBB <span style="font-size:12px">(как получить — <a href="#help" style="color:var(--accent-dark)">в инструкции ниже</a>)</span></label>
         <input type="password" id="keyImgbb" autocomplete="off" placeholder="вставьте ключ ImgBB">
@@ -205,6 +216,9 @@
         <label for="keyPixsafe">Токен PIXSAFE <span style="font-size:12px">(как получить — <a href="#help" style="color:var(--accent-dark)">в инструкции ниже</a>)</span></label>
         <input type="password" id="keyPixsafe" autocomplete="off" placeholder="вставьте API-токен pixsafe.online">
         <p class="hint">Токен действует бессрочно, срок хранения задаётся в конструкторе лимитов на сайте.</p>
+        <label for="keyImgup">Ключ ImgUp <span style="font-size:12px">(необязательно — загрузка работает и без ключа, кому как понравится; с ключом кадры привяжутся к вашему аккаунту ImgUp)</span></label>
+        <input type="password" id="keyImgup" autocomplete="off" placeholder="можно оставить пустым — загрузка и так сработает">
+        <p class="hint">Без ключа кадры уходят анонимно; ключ берётся на imgup.ru/api — работает и как заголовок, и как поле запроса.</p>
         <label for="albumBox">Альбом ImgBB <span style="font-size:12px">(необязательно — ID альбома с ibb.co, фото лягут в этот альбом)</span></label>
         <input type="text" id="albumBox" autocomplete="off" placeholder="ID альбома, напр. 9xYzAb">
         <p class="hint">Поле альбома касается только ImgBB; если оставить пустым, фото уйдут как обычно. Возможность передаёт ID альбома в запросе — это недокументированная функция API, при отказе просто очистите поле.</p>
@@ -339,9 +353,18 @@
         <p class="note">Лимиты: до 100 файлов в сутки (квота обнуляется в 00:00), до 10 файлов за один запрос. Срок хранения — единоразовый платёж без подписки; при понижении лимита возвращают 95% разницы. Форматы: jpg, png, webp, mp4, mov. Между запросами нужен интервал 2 секунды — страница выдерживает его сама.</p>
       </div>
 
+      <div class="card hostcard">
+        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M12 4l4 4-4 4-4-4 4-4z" stroke="#0f766e" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M6 14h12v6H6z" stroke="#0f766e" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>ImgUp — без ключа</h3>
+        <ol class="steps">
+          <li>Ничего получать и регистрировать не нужно: выберите «ImgUp» в списке хостинга — загрузка пойдёт анонимно.</li>
+          <li>Ключ необязателен. Если хочется привязать кадры к своему аккаунту ImgUp и копить XP — возьмите ключ на <a href="https://imgup.ru/api" target="_blank" rel="noopener">imgup.ru/api</a> и вставьте в поле «Ключ ImgUp». Можно и без него — кому как понравится.</li>
+        </ol>
+        <p class="note">Лимиты: до 20 МБ на файл, до 20 файлов за раз, до 40 Мп, 30 загрузок в минуту с одного IP. Срок хранения выбирается рядом с хостингом. Это единственный хостинг в списке, чей API прямо разрешает запросы со страницы (CORS разрешён).</p>
+      </div>
+
       <div class="card">
         <h3>Куда вставить ключ</h3>
-        <p class="hint">На этой странице: раздел «Хостинг и ключи» — три поля, каждое для своего сервиса. Ключи сохраняются в браузере и подставляются при следующем открытии. Выбранный «Основной хостинг» отправляет фото первым; остальные подключаются как резерв, если включена галочка.</p>
+        <p class="hint">На этой странице: раздел «Хостинг и ключи» — поля для каждого сервиса. Ключи сохраняются в браузере и подставляются при следующем открытии. Выбранный «Основной хостинг» отправляет фото первым; остальные подключаются как резерв, если включена галочка (ImgUp подхватывается в резерв и без ключа).</p>
       </div>
     </section>
 
@@ -360,13 +383,11 @@
   <div class="wrap">
     <details>
       <summary>Почему хостинг может отказать странице, но не скрипту</summary>
-      <p>Страница работает прямо из вашего браузера, а браузеры по правилам безопасности (CORS) пропускают запросы к чужим сайтам только если тот сайт разрешил их сам. ImgBB обычно разрешает — с него и стоит начинать. Если какой-то хостинг ответит «заблокировано браузером», загрузите через него фото скриптом UploadResizeMVP.ps1 — там ограничений CORS нет.</p>
+      <p>Страница работает прямо из вашего браузера, а браузеры по правилам безопасности (CORS) пропускают запросы к чужим сайтам только если тот сайт разрешил их сам. ImgBB обычно разрешает, ImgUp разрешает всегда — с них и стоит начинать. Если какой-то хостинг ответит «заблокировано браузером», загрузите через него фото скриптом UploadResizeMVP.ps1 — там ограничений CORS нет.</p>
       <p>Ключи хранятся только в этом браузере (localStorage) и никуда, кроме самих хостингов, не уходят. Поэтому страницу с ключами не стоит выкладывать в общий доступ — сделайте для себя копию без ключей.</p>
     </details>
 
   <!-- ▼▼▼ КНОПКА «НАПИСАТЬ АВТОРУ» (отключить: удалить этот блок целиком) ▼▼▼ -->
-  <!--
-
   <style>
   .kp-author{margin:20px auto 0;}
   .kp-author a{display:flex;align-items:center;gap:12px;box-sizing:border-box;
@@ -376,16 +397,25 @@
     transition:background .2s,border-color .2s;}
   .kp-author a:hover{background:var(--hover);border-color:var(--accent);}
   .kp-author svg{flex:0 0 auto;width:24px;height:24px;fill:var(--accent);}
+  .kp-author svg.stroke{fill:none;stroke:var(--accent);}
   @media (prefers-reduced-motion:reduce){.kp-author a{transition:none;}}
   </style>
   <div class="kp-author">
-    <a href="https://t.me/giviking" target="_blank" rel="noopener">
+    <a href="https://t.me/kadrpost" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 19 19.6c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.3-.5.4-.9.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.5-.2L7.6 13.5 3.2 12.1c-.9-.3-1-.9.2-1.4l17.2-6.6c.8-.3 1.5.2 1.3 1.2z"/></svg>
-      <span>Написать автору в Telegram &mdash; <b>@giviking</b></span>
+      <span>Написать автору в Telegram &mdash; <b>@kadrpost</b></span>
     </a>
   </div>
-  -->
   <!-- ▲▲▲ КОНЕЦ БЛОКА «НАПИСАТЬ АВТОРУ» ▲▲▲ -->
+
+  <!-- ▼▼▼ КНОПКА «ВОПРОСЫ НА РЕЧНОМ ФОРУМЕ» (убрать: удалить этот блок целиком) ▼▼▼ -->
+  <div class="kp-author">
+    <a href="https://riverforum.net/showthread.php?t=6243" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><path d="M4 5.5h16v10.5H8.5L4 19.5V5.5z" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg>
+      <span>Вопросы и обсуждение КадрПоста &mdash; на Речном форуме</span>
+    </a>
+  </div>
+  <!-- ▲▲▲ КОНЕЦ БЛОКА «ВОПРОСЫ НА РЕЧНОМ ФОРУМЕ» ▲▲▲ -->
 </footer>
 
 <script>
@@ -394,7 +424,7 @@ const $ = (id) => document.getElementById(id);
 
 /* ---------- настройки ---------- */
 const LS_KEY = "photoUploaderSettings";
-const defaults = { host:"ImgBB", imgbb:"", imageban:"", pixsafe:"", album:"", backup:true, autoCopy:false, resize:true, size:"1080", custom:"", renOn:false, renPrefix:"", renStart:1, renDate:true, renNum:true, theme:"", exif:true, batchStamp:false };
+const defaults = { host:"ImgBB", imgbb:"", imageban:"", pixsafe:"", imgup:"", imgupTtl:"0", album:"", backup:true, autoCopy:false, resize:true, size:"1080", custom:"", renOn:false, renPrefix:"", renStart:1, renDate:true, renNum:true, theme:"", exif:true, batchStamp:false };
 let cfg = Object.assign({}, defaults);
 try {
   const saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
@@ -409,7 +439,8 @@ function saveCfg() {
 
 /* ---------- элементы ---------- */
 const hostSel=$("hostSel"), sizeSel=$("sizeSel"), customSize=$("customSize"), customSizeWrap=$("customSizeWrap");
-const keyImgbb=$("keyImgbb"), keyImageban=$("keyImageban"), keyPixsafe=$("keyPixsafe"), albumBox=$("albumBox");
+const keyImgbb=$("keyImgbb"), keyImageban=$("keyImageban"), keyPixsafe=$("keyPixsafe"), keyImgup=$("keyImgup"), albumBox=$("albumBox");
+const imgupTtlWrap=$("imgupTtlWrap"), imgupTtl=$("imgupTtl");
 const backupChk=$("backupChk"), autoCopyChk=$("autoCopyChk"), exifChk=$("exifChk"), dropzone=$("dropzone"), fileInput=$("fileInput");
 const thumbs=$("thumbs"), uploadBtn=$("uploadBtn"), statusEl=$("status");
 const progress=$("progress"), progressFill=$("progressFill"), progressText=$("progressText");
@@ -435,10 +466,13 @@ themeBtn.addEventListener("click", () => {
 applyTheme();
 
 function loadCfgToUi() {
-  hostSel.value = ["ImgBB","ImageBan","PIXSAFE"].includes(cfg.host) ? cfg.host : "ImgBB";
+  hostSel.value = ["ImgBB","ImageBan","PIXSAFE","ImgUp"].includes(cfg.host) ? cfg.host : "ImgBB";
+  imgupTtlWrap.style.display = hostSel.value === "ImgUp" ? "" : "none";
+  imgupTtl.value = cfg.imgupTtl || "0";
   keyImgbb.value = cfg.imgbb || "";
   keyImageban.value = cfg.imageban || "";
   keyPixsafe.value = cfg.pixsafe || "";
+  keyImgup.value = cfg.imgup || "";
   albumBox.value = cfg.album || "";
   backupChk.checked = !!cfg.backup;
   autoCopyChk.checked = !!cfg.autoCopy;
@@ -549,6 +583,8 @@ function uiToCfg() {
   cfg.imgbb = keyImgbb.value.trim();
   cfg.imageban = keyImageban.value.trim();
   cfg.pixsafe = keyPixsafe.value.trim();
+  cfg.imgup = keyImgup.value.trim();
+  cfg.imgupTtl = imgupTtl.value;
   cfg.album = albumBox.value.trim();
   cfg.backup = backupChk.checked;
   cfg.autoCopy = autoCopyChk.checked;
@@ -562,8 +598,12 @@ function uiToCfg() {
   cfg.renDate = renDate.checked;
   cfg.renNum = renNum.checked;
 }
-hostSel.addEventListener("change", () => { uiToCfg(); saveCfg(); });
-[keyImgbb, keyImageban, keyPixsafe, albumBox].forEach(el => el.addEventListener("change", () => { uiToCfg(); saveCfg(); }));
+hostSel.addEventListener("change", () => {
+  imgupTtlWrap.style.display = hostSel.value === "ImgUp" ? "" : "none";
+  uiToCfg(); saveCfg();
+});
+[keyImgbb, keyImageban, keyPixsafe, keyImgup, albumBox].forEach(el => el.addEventListener("change", () => { uiToCfg(); saveCfg(); }));
+imgupTtl.addEventListener("change", () => { uiToCfg(); saveCfg(); });
 sizeSel.addEventListener("change", () => {
   customSizeWrap.style.display = sizeSel.value === "custom" ? "inline-flex" : "none";
   uiToCfg(); saveCfg();
@@ -1070,19 +1110,69 @@ async function uploadPixsafe(file, token) {
   return link;
 }
 
+async function uploadImgUp(file, key) {
+  const fd = new FormData();
+  fd.append("file", file, file.name || "photo.jpg");
+  fd.append("ttl", imgupTtl.value || "0");
+  if (key) fd.append("api_key", key); // ключ необязателен: без него загрузка анонимная
+  const resp = await fetch("https://imgup.ru/api/upload", { method:"POST", body:fd });
+  if (!resp.ok) {
+    let detail = "";
+    try { const e = await resp.json(); detail = (e.error && (e.error.message || e.error)) || e.message || ""; } catch(err) {}
+    throw new Error("ImgUp отказал (HTTP " + resp.status + (detail ? ", " + detail : "") + ")");
+  }
+  let j = null;
+  try { j = await resp.json(); } catch(e) { throw new Error("ImgUp вернул ответ не в формате JSON"); }
+  if (!j || j.ok === false) {
+    const msg = j && (j.error && (j.error.message || j.error) || j.message);
+    throw new Error("ImgUp отказал" + (msg ? ": " + msg : ""));
+  }
+  // API отдаёт адрес миниатюры — полноразмерный адрес перебираем по известной схеме папок
+  const thumb = j.thumb_url || "";
+  if (!thumb) {
+    const u = (typeof j.url === "string" && j.url) || j.download_url || "";
+    if (u) return u;
+    throw new Error("ImgUp ответил без ссылок на файл");
+  }
+  const full = await resolveImgUpFull(thumb);
+  return full || j.url || thumb;
+}
+
+async function resolveImgUpFull(thumb) {
+  const candidates = [
+    thumb.replace("images_small2", "images2"),
+    thumb.replace("images_small2", "images"),
+    thumb.replace("/images_small2/", "/images_large2/")
+  ];
+  const check = (u) => new Promise((ok) => {
+    const i = new Image();
+    i.onload = () => ok({ u, w: i.naturalWidth, h: i.naturalHeight });
+    i.onerror = () => ok(null);
+    i.src = u;
+  });
+  const th = await check(thumb);
+  const tw = th ? th.w : 0, thh = th ? th.h : 0;
+  for (const u of candidates) {
+    if (u === thumb) continue;
+    const r = await check(u);
+    if (r && (r.w > tw || r.h > thh)) return r.u; // полная версия крупнее миниатюры
+  }
+  return null;
+}
+
 function keyFor(host) {
-  return host === "ImgBB" ? keyImgbb.value.trim() : (host === "ImageBan" ? keyImageban.value.trim() : keyPixsafe.value.trim());
+  return host === "ImgBB" ? keyImgbb.value.trim() : (host === "ImageBan" ? keyImageban.value.trim() : (host === "ImgUp" ? keyImgup.value.trim() : keyPixsafe.value.trim()));
 }
 
 /* ---------- очередь хостингов ---------- */
 function hostQueue() {
   const primary = hostSel.value;
-  const others = ["ImgBB","ImageBan","PIXSAFE"].filter(h => h !== primary);
+  const others = ["ImgBB","ImageBan","PIXSAFE","ImgUp"].filter(h => h !== primary);
   const queue = [primary];
   if (backupChk.checked) {
-    for (const h of others) if (keyFor(h)) queue.push(h);
+    for (const h of others) if (keyFor(h) || h === "ImgUp") queue.push(h); // ImgUp работает и без ключа
   }
-  return queue.filter(h => keyFor(h) || h === primary);
+  return queue.filter(h => keyFor(h) || h === "ImgUp" || h === primary);
 }
 
 function renamedFile(file, newName) {
@@ -1101,10 +1191,11 @@ async function uploadOne(file, target, finalName) {
   for (let i = 0; i < queue.length; i++) {
     const host = queue[i];
     const key = keyFor(host);
-    if (!key) { errors.push(host + ": не заполнен ключ"); continue; }
+    if (!key && host !== "ImgUp") { errors.push(host + ": не заполнен ключ"); continue; }
     try {
       if (host === "ImgBB") return { url: await uploadImgBB(clean, key, albumBox.value.trim(), (stamped.name || "").replace(/\.[^.]+$/, "")), host };
       if (host === "ImageBan") return { url: await uploadImageBan(clean, key), host };
+      if (host === "ImgUp") return { url: await uploadImgUp(clean, key), host };
       return { url: await uploadPixsafe(clean, key), host };
     } catch(e) {
       const isCors = e instanceof TypeError;
