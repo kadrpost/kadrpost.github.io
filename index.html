@@ -137,8 +137,7 @@
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-</head>
-<body>
+</head><body>
 <header>
   <div class="wrap">
     <div class="headrow">
@@ -162,9 +161,12 @@
       <!-- ▼ КНОПКА «СКАЧАТЬ ПРИЛОЖЕНИЕ» (убрать: удалить эту строку) ▼ -->
       <a href="kadrpost.apk" download class="navlink navlink-apk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Скачать приложение (APK)</a>
       <!-- ▲ КОНЕЦ КНОПКИ «СКАЧАТЬ ПРИЛОЖЕНИЕ» ▲ -->
-      <!-- ▼▼▼ КНОПКА «ФОРУМ» В ШАПКЕ (ведёт на главную riverforum.net — получившему код нужно найти свою тему и вставить его) ▼▼▼ -->
-      <a href="https://riverforum.net/" target="_blank" rel="noopener" class="navlink">💬 Речной форум</a>
+      <!-- ▼▼▼ КНОПКА «ФОРУМ» В ШАПКЕ (ссылку меняет поле «Моя тема на форуме») ▼▼▼ -->
+      <a id="forumBtn" href="https://riverforum.net/" target="_blank" rel="noopener" class="navlink">💬 Форум</a>
       <!-- ▲▲▲ КОНЕЦ КНОПКИ «ФОРУМ» ▲▲▲ -->
+      <!-- ▼▼▼ КНОПКА «НОВОЕ НА ФОРУМЕ» (убрать: удалить этот блок) ▼▼▼ -->
+      <a href="https://riverforum.net/search.php?do=getdaily" target="_blank" rel="noopener" class="navlink">🆕 Новое</a>
+      <!-- ▲▲▲ КОНЕЦ КНОПКИ «НОВОЕ НА ФОРУМЕ» ▲▲▲ -->
     </nav>
   </div>
 </header>
@@ -225,6 +227,14 @@
         <label for="albumBox">Альбом ImgBB <span style="font-size:12px">(необязательно — ID альбома с ibb.co, фото лягут в этот альбом)</span></label>
         <input type="text" id="albumBox" autocomplete="off" placeholder="ID альбома, напр. 9xYzAb">
         <p class="hint">Поле альбома касается только ImgBB; если оставить пустым, фото уйдут как обычно. Возможность передаёт ID альбома в запросе — это недокументированная функция API, при отказе просто очистите поле.</p>
+        <!-- ▼▼▼ МОЯ ТЕМА НА ФОРУМЕ (ссылка хранится в этом браузере и попадает в пресеты) ▼▼▼ -->
+        <label for="forumThread">Моя тема на форуме <span style="font-size:12px">(необязательно — вставьте адрес своей темы с Речного форума, и кнопка «💬 Форум» в шапке будет вести прямо в неё, к последнему сообщению)</span></label>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:560px">
+          <input type="text" id="forumThread" autocomplete="off" placeholder="https://riverforum.net/showthread.php?t=12345" style="flex:1 1 260px;min-width:0">
+          <button type="button" class="btn ghost" id="forumTestBtn" style="padding:10px 16px;font-size:14px">Проверить</button>
+        </div>
+        <p class="hint">Адрес темы проще всего скопировать из адресной строки браузера, когда вы в ней находитесь. Если поле пустое, кнопка «💬 Форум» ведёт на главную форума, как раньше. Настройка сохраняется в этом браузере и запоминается пресетами.</p>
+        <!-- ▲▲▲ КОНЕЦ БЛОКА «МОЯ ТЕМА НА ФОРУМЕ» ▲▲▲ -->
         <div class="checkline">
           <input type="checkbox" id="backupChk">
           <label for="backupChk" style="margin:0;display:inline;font-size:15px;color:var(--ink)">Если основной хостинг не сработал — пробовать следующий, у которого заполнен ключ</label>
@@ -243,7 +253,7 @@
         </div>
         <details class="renbox" id="presetDetails">
           <summary>Свои пресеты</summary>
-          <p class="hint" style="margin:6px 0 10px">Пресет запоминает текущие настройки страницы: хостинг, ключи, альбом, размер, галочки (резерв, копирование, EXIF, печать даты), тему и параметры переименования. Ключи хранятся только в этом браузере — и пресет тоже нигде, кроме него, не сохраняется.</p>
+          <p class="hint" style="margin:6px 0 10px">Пресет запоминает текущие настройки страницы: хостинг, ключи, альбом, адрес своей темы на форуме, размер, галочки (резерв, копирование, EXIF, печать даты), тему и параметры переименования. Ключи хранятся только в этом браузере — и пресет тоже нигде, кроме него, не сохраняется.</p>
           <div class="row" style="align-items:center;gap:10px">
             <input type="text" id="presetName" autocomplete="off" placeholder="Название пресета, напр. «Форум»" style="flex:1 1 220px;min-width:0">
             <button class="btn" id="presetSaveBtn" style="padding:10px 18px;font-size:15px">Сохранить текущий…</button>
@@ -381,7 +391,6 @@
     <div id="previewName"></div>
   </div>
 </div>
-
 <footer>
   <div class="wrap">
     <details>
@@ -413,7 +422,7 @@
 
   <!-- ▼▼▼ КНОПКА «ВОПРОСЫ НА РЕЧНОМ ФОРУМЕ» (убрать: удалить этот блок целиком) ▼▼▼ -->
   <div class="kp-author">
-    <a href="https://riverforum.net/showthread.php?t=6243" target="_blank" rel="noopener">
+    <a href="https://riverforum.net/showthread.php?t=6243&amp;goto=newpost" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><path d="M4 5.5h16v10.5H8.5L4 19.5V5.5z" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg>
       <span>Вопросы и обсуждение КадрПоста &mdash; на Речном форуме</span>
     </a>
@@ -422,7 +431,7 @@
 
   <!-- ▼▼▼ ВЕРСИЯ САЙТА (менять при каждой правке) ▼▼▼ -->
   <p style="text-align:center;margin:16px 0 4px;color:var(--muted);font-size:13px">
-    КадрПост v1.4 &middot; обновлено 26.12.2026
+    КадрПост v1.5 &middot; обновлено 26.12.2026
   </p>
   <!-- ▲▲▲ КОНЕЦ БЛОКА «ВЕРСИЯ» ▲▲▲ -->
 </footer>
@@ -433,7 +442,7 @@ const $ = (id) => document.getElementById(id);
 
 /* ---------- настройки ---------- */
 const LS_KEY = "photoUploaderSettings";
-const defaults = { host:"ImgBB", imgbb:"", imageban:"", pixsafe:"", imgup:"", imgupTtl:"0", album:"", backup:true, autoCopy:false, resize:true, size:"1080", custom:"", renOn:false, renPrefix:"", renStart:1, renDate:true, renNum:true, theme:"", exif:true, batchStamp:false };
+const defaults = { host:"ImgBB", imgbb:"", imageban:"", pixsafe:"", imgup:"", imgupTtl:"0", album:"", backup:true, autoCopy:false, resize:true, size:"1080", custom:"", renOn:false, renPrefix:"", renStart:1, renDate:true, renNum:true, theme:"", exif:true, batchStamp:false, forumThread:"" };
 let cfg = Object.assign({}, defaults);
 try {
   const saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
@@ -458,6 +467,7 @@ const renOn=$("renOn"), renPrefix=$("renPrefix"), renStart=$("renStart"), renDat
 const preview=$("preview"), previewImg=$("previewImg"), previewName=$("previewName"), previewClose=$("previewClose");
 const themeBtn=$("themeBtn");
 const stampChk=$("stampChk");
+const forumThread=$("forumThread"), forumBtn=$("forumBtn"), forumTestBtn=$("forumTestBtn");
 const draftBox=$("draftBox"), draftList=$("draftList"), draftCount=$("draftCount"), draftCopyBtn=$("draftCopyBtn"), draftClearBtn=$("draftClearBtn");
 
 /* ---------- тема ---------- */
@@ -474,6 +484,24 @@ themeBtn.addEventListener("click", () => {
 });
 applyTheme();
 
+/* ---------- ссылка на тему форума ---------- */
+function forumLinkFromCfg(raw) {
+  let s = (raw || "").trim();
+  if (!s) return "https://riverforum.net/";
+  if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+  try {
+    const u = new URL(s);
+    if (!u.hostname || !u.hostname.includes(".")) return "https://riverforum.net/";
+    let out = u.origin + u.pathname + u.search;
+    // для тем vBulletin добавляем goto=newpost — откроется сразу последнее сообщение
+    if (/showthread\.php/i.test(out) && !/[?&]goto=newpost/.test(out)) out += (u.search ? "&" : "?") + "goto=newpost";
+    return out;
+  } catch(e) { return "https://riverforum.net/"; }
+}
+function updateForumLink() {
+  forumBtn.href = forumLinkFromCfg(forumThread.value);
+}
+
 function loadCfgToUi() {
   hostSel.value = ["ImgBB","ImageBan","PIXSAFE","ImgUp"].includes(cfg.host) ? cfg.host : "ImgBB";
   imgupTtlWrap.style.display = hostSel.value === "ImgUp" ? "" : "none";
@@ -483,6 +511,7 @@ function loadCfgToUi() {
   keyPixsafe.value = cfg.pixsafe || "";
   keyImgup.value = cfg.imgup || "";
   albumBox.value = cfg.album || "";
+  forumThread.value = cfg.forumThread || "";
   backupChk.checked = !!cfg.backup;
   autoCopyChk.checked = !!cfg.autoCopy;
   exifChk.checked = cfg.exif !== false;
@@ -496,6 +525,7 @@ function loadCfgToUi() {
   else if (/^\d+$/.test(String(cfg.size)) && +cfg.size >= 100) { customSize.value = cfg.size; sizeSel.value = "custom"; }
   else { sizeSel.value = "1080"; }
   customSizeWrap.style.display = sizeSel.value === "custom" ? "inline-flex" : "none";
+  updateForumLink();
 }
 loadCfgToUi();
 
@@ -595,6 +625,7 @@ function uiToCfg() {
   cfg.imgup = keyImgup.value.trim();
   cfg.imgupTtl = imgupTtl.value;
   cfg.album = albumBox.value.trim();
+  cfg.forumThread = forumThread.value.trim();
   cfg.backup = backupChk.checked;
   cfg.autoCopy = autoCopyChk.checked;
   cfg.exif = exifChk.checked;
@@ -623,6 +654,18 @@ autoCopyChk.addEventListener("change", () => { uiToCfg(); saveCfg(); });
 [exifChk, stampChk].forEach(el => el.addEventListener("change", () => { uiToCfg(); saveCfg(); }));
 [renOn, renPrefix, renStart, renDate, renNum].forEach(el => el.addEventListener("change", () => { uiToCfg(); saveCfg(); updateRenPreview(); }));
 renPrefix.addEventListener("input", updateRenPreview);
+
+/* ---------- поле «Моя тема на форуме» ---------- */
+forumThread.addEventListener("input", () => { uiToCfg(); saveCfg(); updateForumLink(); });
+forumThread.addEventListener("change", () => { uiToCfg(); saveCfg(); updateForumLink(); });
+forumTestBtn.addEventListener("click", () => {
+  const raw = forumThread.value.trim();
+  if (!raw) {
+    statusEl.textContent = "Поле пустое — «Форум» ведёт на главную. Вставьте адрес своей темы и попробуйте ещё раз.";
+    return;
+  }
+  window.open(forumLinkFromCfg(raw), "_blank", "noopener");
+});
 
 /* ---------- переименование ---------- */
 function padNum(n, width) { return String(n).padStart(width, "0"); }
@@ -824,6 +867,7 @@ function resizeFile(file, target) {
     img.src = url;
   });
 }
+
 
 /* ---------- снятие EXIF при загрузке ---------- */
 /* JPEG — это цепочка блоков-маркеров. EXIF живёт в служебном блоке APP1: там координаты GPS,
