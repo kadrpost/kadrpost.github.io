@@ -192,7 +192,8 @@
             <div style="display:flex;gap:8px">
               <select id="sizeSel" style="max-width:170px">
                 <option value="640">640</option>
-                <option value="1080" selected>1080</option>
+                <option value="800">800</option>
+                <option value="1024" selected>1024</option>
                 <option value="1280">1280</option>
                 <option value="0">Оригинал</option>
                 <option value="custom">Своё значение…</option>
@@ -431,7 +432,7 @@
 
   <!-- ▼▼▼ ВЕРСИЯ САЙТА (менять при каждой правке) ▼▼▼ -->
   <p style="text-align:center;margin:16px 0 4px;color:var(--muted);font-size:13px">
-    КадрПост v1.5 &middot; обновлено 26.12.2026
+    КадрПост v1.6 &middot; обновлено 28.12.2026
   </p>
   <!-- ▲▲▲ КОНЕЦ БЛОКА «ВЕРСИЯ» ▲▲▲ -->
 </footer>
@@ -442,7 +443,7 @@ const $ = (id) => document.getElementById(id);
 
 /* ---------- настройки ---------- */
 const LS_KEY = "photoUploaderSettings";
-const defaults = { host:"ImgBB", imgbb:"", imageban:"", pixsafe:"", imgup:"", imgupTtl:"0", album:"", backup:true, autoCopy:false, resize:true, size:"1080", custom:"", renOn:false, renPrefix:"", renStart:1, renDate:true, renNum:true, theme:"", exif:true, batchStamp:false, forumThread:"" };
+const defaults = { host:"ImgBB", imgbb:"", imageban:"", pixsafe:"", imgup:"", imgupTtl:"0", album:"", backup:true, autoCopy:false, resize:true, size:"1024", custom:"", renOn:false, renPrefix:"", renStart:1, renDate:true, renNum:true, theme:"", exif:true, batchStamp:false, forumThread:"" };
 let cfg = Object.assign({}, defaults);
 try {
   const saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
@@ -523,7 +524,7 @@ function loadCfgToUi() {
   renNum.checked = cfg.renNum !== false;
   if (sizeSel.querySelector('option[value="'+cfg.size+'"]')) { sizeSel.value = cfg.size; }
   else if (/^\d+$/.test(String(cfg.size)) && +cfg.size >= 100) { customSize.value = cfg.size; sizeSel.value = "custom"; }
-  else { sizeSel.value = "1080"; }
+  else { sizeSel.value = "1024"; }
   customSizeWrap.style.display = sizeSel.value === "custom" ? "inline-flex" : "none";
   updateForumLink();
 }
