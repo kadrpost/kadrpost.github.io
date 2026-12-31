@@ -213,6 +213,18 @@
               </span>
             </div>
           </div>
+          <div>
+            <label for="qualSel">Сжатие</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="qualSel" style="max-width:170px">
+                <option value="0.9">Высокое</option>
+                <option value="0.85" selected>Обычное</option>
+                <option value="0.75">Сильное</option>
+                <option value="0.6">Максимальное</option>
+              </select>
+              <span style="font-size:13px;color:var(--muted)">действует при размере не «Оригинал»</span>
+            </div>
+          </div>
           <div id="imgupTtlWrap" style="display:none">
             <label for="imgupTtl">Срок хранения ImgUp</label>
             <select id="imgupTtl" style="max-width:170px">
@@ -469,7 +481,7 @@
 
   <!-- ▼▼▼ ВЕРСИЯ САЙТА (менять при каждой правке) ▼▼▼ -->
   <p style="text-align:center;margin:16px 0 4px;color:var(--muted);font-size:13px">
-    КадрПост v1.7 &middot; обновлено 28.12.2026
+    КадрПост v1.8 &middot; обновлено 31.12.2026
   </p>
   <!-- ▲▲▲ КОНЕЦ БЛОКА «ВЕРСИЯ» ▲▲▲ -->
 </footer>
@@ -480,7 +492,7 @@ const $ = (id) => document.getElementById(id);
 
 /* ---------- настройки ---------- */
 const LS_KEY = "photoUploaderSettings";
-const defaults = { host:"ImgBB", imgbb:"", imageban:"", pixsafe:"", imgup:"", imgupTtl:"0", album:"", backup:true, autoCopy:false, resize:true, size:"1024", custom:"", renOn:false, renPrefix:"", renStart:1, renDate:true, renNum:true, theme:"", exif:true, batchStamp:false, forumThread:"" };
+const defaults = { host:"ImgBB", imgbb:"", imageban:"", pixsafe:"", imgup:"", imgupTtl:"0", album:"", backup:true, autoCopy:false, resize:true, size:"1024", custom:"", quality:"0.85", renOn:false, renPrefix:"", renStart:1, renDate:true, renNum:true, theme:"", exif:true, batchStamp:false, forumThread:"" };
 let cfg = Object.assign({}, defaults);
 try {
   const saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
@@ -494,7 +506,7 @@ function saveCfg() {
 }
 
 /* ---------- элементы ---------- */
-const hostSel=$("hostSel"), sizeSel=$("sizeSel"), customSize=$("customSize"), customSizeWrap=$("customSizeWrap");
+const hostSel=$("hostSel"), sizeSel=$("sizeSel"), customSize=$("customSize"), customSizeWrap=$("customSizeWrap"), qualSel=$("qualSel");
 const keyImgbb=$("keyImgbb"), keyImageban=$("keyImageban"), keyPixsafe=$("keyPixsafe"), keyImgup=$("keyImgup"), albumBox=$("albumBox");
 const imgupTtlWrap=$("imgupTtlWrap"), imgupTtl=$("imgupTtl");
 const backupChk=$("backupChk"), autoCopyChk=$("autoCopyChk"), exifChk=$("exifChk"), dropzone=$("dropzone"), fileInput=$("fileInput");
@@ -564,6 +576,7 @@ function loadCfgToUi() {
   else { sizeSel.value = "1024"; }
   customSize.value = cfg.custom || customSize.value;
   customSizeWrap.style.display = sizeSel.value === "custom" ? "inline-flex" : "none";
+  qualSel.value = ["0.9","0.85","0.75","0.6"].includes(String(cfg.quality)) ? String(cfg.quality) : "0.85";
   updateForumLink();
 }
 loadCfgToUi();
@@ -671,6 +684,7 @@ function uiToCfg() {
   cfg.batchStamp = stampChk.checked;
   cfg.size = sizeSel.value;
   cfg.custom = customSize.value.trim();
+  cfg.quality = qualSel.value;
   cfg.renOn = renOn.checked;
   cfg.renPrefix = renPrefix.value;
   cfg.renStart = renStart.value;
@@ -687,6 +701,7 @@ sizeSel.addEventListener("change", () => {
   customSizeWrap.style.display = sizeSel.value === "custom" ? "inline-flex" : "none";
   uiToCfg(); saveCfg();
 });
+qualSel.addEventListener("change", () => { uiToCfg(); saveCfg(); });
 customSize.addEventListener("change", () => { uiToCfg(); saveCfg(); });
 backupChk.addEventListener("change", () => { uiToCfg(); saveCfg(); });
 autoCopyChk.addEventListener("change", () => { uiToCfg(); saveCfg(); });
@@ -728,7 +743,8 @@ $("keysExportBtn").addEventListener("click", () => {
     imgup: cfg.imgup || "",
     host: cfg.host || "ImgBB",
     size: cfg.size || "1024",
-    customSize: cfg.custom || ""
+    customSize: cfg.custom || "",
+    quality: cfg.quality || "0.85"
   };
   const blob = new Blob(["\ufeff" + JSON.stringify(data, null, 2)], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
@@ -762,6 +778,7 @@ keysImportInput.addEventListener("change", () => {
           if (typeof d.customSize === "string" && /^\d+$/.test(d.customSize)) cfg.custom = d.customSize;
         } else if (Array.from(sizeSel.options).some(o => o.value === d.size)) cfg.size = d.size;
       }
+      if (typeof d.quality === "string" && ["0.9","0.85","0.75","0.6"].includes(d.quality)) cfg.quality = d.quality;
       saveCfg();
       loadCfgToUi();
       updateKeyBadges();
@@ -956,7 +973,7 @@ window.addEventListener("message", (e) => {
 });
 
 /* ---------- ресайз ---------- */
-function resizeFile(file, target) {
+function resizeFile(file, target, quality) {
   if (!target || target <= 0) return Promise.resolve(file);
   return new Promise((resolve) => {
     const url = URL.createObjectURL(file);
@@ -981,7 +998,7 @@ function resizeFile(file, target) {
           const ext = isPng ? "png" : "jpg";
           resolve(new File([blob], file.name.replace(/\.[a-z0-9]+$/i, "." + ext), { type:mime }));
         } else resolve(file);
-      }, mime, 0.85);
+      }, mime, quality || 0.85);
     };
     img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
     img.src = url;
@@ -1356,7 +1373,7 @@ function renamedFile(file, newName) {
 
 async function uploadOne(file, target, finalName) {
   const renamed = renamedFile(file, finalName);
-  const resized = await resizeFile(renamed, target);
+  const resized = await resizeFile(renamed, target, parseFloat(cfg.quality) || 0.85);
   const stamped = await maybeStampDate(resized);
   const clean = await maybeStripExif(stamped);
   const queue = hostQueue();
