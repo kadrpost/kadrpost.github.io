@@ -1,4 +1,4 @@
-const CACHE = 'kadropost-v1';
+const CACHE = 'kadropost-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -19,13 +19,32 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return; // запросы к хостингам фото идут напрямую
-  e.respondWith(
-    caches.match(e.request).then((hit) => hit || fetch(e.request).then((resp) => {
-      if (resp.ok) {
-        const copy = resp.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
-      }
-      return resp;
-    }))
-  );
+
+  // страницы и манифест — сначала сеть, кэш только как запаска без интернета
+  const isPage = e.request.mode === 'navigate' ||
+                 url.pathname.endsWith('.html') ||
+                 url.pathname.endsWith('.json');
+
+  if (isPage) {
+    e.respondWith(
+      fetch(e.request).then((resp) => {
+        if (resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+        }
+        return resp;
+      }).catch(() => caches.match(e.request))
+    );
+  } else {
+    // иконки и прочая статика — как раньше, кэш-first
+    e.respondWith(
+      caches.match(e.request).then((hit) => hit || fetch(e.request).then((resp) => {
+        if (resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+        }
+        return resp;
+      }))
+    );
+  }
 });
