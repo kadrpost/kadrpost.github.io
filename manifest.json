@@ -3,6 +3,7 @@
   "short_name": "КадрПост",
   "description": "Загрузка фото на ImgBB, ImageBan и PIXSAFE, ресайз и bb-коды для форума",
   "lang": "ru",
+   "id": "/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
